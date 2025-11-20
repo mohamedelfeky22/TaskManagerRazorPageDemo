@@ -1,0 +1,79 @@
+@page
+@model TaskManager.Pages.Tasks.EditModel
+@{
+    ViewData["Title"] = "Edit Task";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card">
+                <div class="card-header bg-warning">
+                    <h2 class="mb-0">
+                        <i class="bi bi-pencil-square"></i> Edit Task
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <form method="post">
+                        <div asp-validation-summary="ModelOnly" class="text-danger mb-3"></div>
+                        <input type="hidden" asp-for="TaskItem.Id" />
+                        <input type="hidden" asp-for="TaskItem.CreatedAt" />
+                        
+                        <div class="mb-3">
+                            <label asp-for="TaskItem.Title" class="form-label"></label>
+                            <input asp-for="TaskItem.Title" class="form-control" />
+                            <span asp-validation-for="TaskItem.Title" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="TaskItem.Description" class="form-label"></label>
+                            <textarea asp-for="TaskItem.Description" class="form-control" rows="4"></textarea>
+                            <span asp-validation-for="TaskItem.Description" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TaskItem.DueDate" class="form-label"></label>
+                                <input asp-for="TaskItem.DueDate" class="form-control" type="date" />
+                                <span asp-validation-for="TaskItem.DueDate" class="text-danger"></span>
+                            </div>
+
+                            <div class="col-md-6 mb-3">
+                                <label asp-for="TaskItem.Priority" class="form-label"></label>
+                                <select asp-for="TaskItem.Priority" class="form-select" asp-items="Html.GetEnumSelectList<TaskManager.Models.TaskPriority>()">
+                                </select>
+                                <span asp-validation-for="TaskItem.Priority" class="text-danger"></span>
+                            </div>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="TaskItem.Status" class="form-label"></label>
+                            <select asp-for="TaskItem.Status" class="form-select" asp-items="Html.GetEnumSelectList<TaskManager.Models.TaskStatus>()">
+                            </select>
+                            <span asp-validation-for="TaskItem.Status" class="text-danger"></span>
+                        </div>
+
+                        <div class="alert alert-info">
+                            <small>
+                                <strong>Created:</strong> @Model.TaskItem.CreatedAt.ToString("MMM dd, yyyy hh:mm tt")
+                            </small>
+                        </div>
+
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-page="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-warning">
+                                <i class="bi bi-check-circle"></i> Save Changes
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

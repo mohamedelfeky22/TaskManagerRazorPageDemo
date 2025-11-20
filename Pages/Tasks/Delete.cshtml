@@ -1,0 +1,76 @@
+@page
+@model TaskManager.Pages.Tasks.DeleteModel
+@{
+    ViewData["Title"] = "Delete Task";
+}
+
+<div class="container mt-4">
+    <div class="row">
+        <div class="col-md-8 offset-md-2">
+            <div class="card border-danger">
+                <div class="card-header bg-danger text-white">
+                    <h2 class="mb-0">
+                        <i class="bi bi-exclamation-triangle"></i> Delete Task
+                    </h2>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning" role="alert">
+                        <strong>Warning!</strong> Are you sure you want to delete this task? This action cannot be undone.
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-3">Title</dt>
+                        <dd class="col-sm-9"><strong>@Model.TaskItem.Title</strong></dd>
+
+                        <dt class="col-sm-3">Description</dt>
+                        <dd class="col-sm-9">
+                            @if (!string.IsNullOrEmpty(Model.TaskItem.Description))
+                            {
+                                <p>@Model.TaskItem.Description</p>
+                            }
+                            else
+                            {
+                                <em class="text-muted">No description</em>
+                            }
+                        </dd>
+
+                        <dt class="col-sm-3">Due Date</dt>
+                        <dd class="col-sm-9">@Model.TaskItem.DueDate.ToString("MMMM dd, yyyy")</dd>
+
+                        <dt class="col-sm-3">Priority</dt>
+                        <dd class="col-sm-9">
+                            <span class="badge @(Model.TaskItem.Priority == TaskManager.Models.TaskPriority.High ? "bg-danger" : 
+                                                 Model.TaskItem.Priority == TaskManager.Models.TaskPriority.Medium ? "bg-warning" : 
+                                                 "bg-secondary")">
+                                @Model.TaskItem.Priority
+                            </span>
+                        </dd>
+
+                        <dt class="col-sm-3">Status</dt>
+                        <dd class="col-sm-9">
+                            <span class="badge @(Model.TaskItem.Status == TaskManager.Models.TaskStatus.Completed ? "bg-success" : 
+                                                 Model.TaskItem.Status == TaskManager.Models.TaskStatus.InProgress ? "bg-primary" : 
+                                                 "bg-secondary")">
+                                @Model.TaskItem.Status.ToString().Replace("NotStarted", "Not Started")
+                            </span>
+                        </dd>
+                    </dl>
+
+                    <hr />
+
+                    <form method="post">
+                        <input type="hidden" asp-for="TaskItem.Id" />
+                        <div class="d-grid gap-2 d-md-flex justify-content-md-end">
+                            <a asp-page="Index" class="btn btn-secondary">
+                                <i class="bi bi-arrow-left"></i> Cancel
+                            </a>
+                            <button type="submit" class="btn btn-danger">
+                                <i class="bi bi-trash"></i> Delete Permanently
+                            </button>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

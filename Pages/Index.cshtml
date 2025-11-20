@@ -1,0 +1,55 @@
+﻿@page
+@model IndexModel
+@{
+    ViewData["Title"] = "Home";
+}
+
+<div class="px-4 py-5 my-5 text-center">
+    <i class="bi bi-check2-square" style="font-size: 5rem; color: #0d6efd;"></i>
+    <h1 class="display-5 fw-bold">Task Manager</h1>
+    <div class="col-lg-6 mx-auto">
+        <p class="lead mb-4">
+            A professional task management application built with ASP.NET Core Razor Pages. 
+            Create, organize, and track your tasks efficiently with an intuitive interface.
+        </p>
+        <div class="d-grid gap-2 d-sm-flex justify-content-sm-center">
+            <a asp-page="/Tasks/Index" class="btn btn-primary btn-lg px-4 gap-3">
+                <i class="bi bi-list-task"></i> View My Tasks
+            </a>
+            <a asp-page="/Tasks/Create" class="btn btn-outline-secondary btn-lg px-4">
+                <i class="bi bi-plus-circle"></i> Create New Task
+            </a>
+        </div>
+    </div>
+</div>
+
+<div class="container">
+    <div class="row g-4 py-5">
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-plus-circle-fill text-primary" style="font-size: 3rem;"></i>
+                    <h3 class="card-title mt-3">Create Tasks</h3>
+                    <p class="card-text">Easily create tasks with titles, descriptions, priorities, and due dates.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-funnel-fill text-success" style="font-size: 3rem;"></i>
+                    <h3 class="card-title mt-3">Filter & Search</h3>
+                    <p class="card-text">Quickly find tasks with powerful search and filtering capabilities.</p>
+                </div>
+            </div>
+        </div>
+        <div class="col-md-4">
+            <div class="card h-100 text-center">
+                <div class="card-body">
+                    <i class="bi bi-clipboard-check-fill text-warning" style="font-size: 3rem;"></i>
+                    <h3 class="card-title mt-3">Track Progress</h3>
+                    <p class="card-text">Monitor task status and stay on top of deadlines with visual indicators.</p>
+                </div>
+            </div>
+        </div>
+</div>
